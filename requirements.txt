@@ -1,0 +1,11 @@
+# Evaluation runtime — pinned versions
+# Python 3.11+ required (3.13.5 used for the reported results)
+matplotlib==3.11.2
+numpy==2.5.5
+scipy==1.18.1
+sympy==1.14.0
+pacti==0.4.0
+z3-solver==5.5.0.0
+
+# Test runner
+pytest==9.2.0

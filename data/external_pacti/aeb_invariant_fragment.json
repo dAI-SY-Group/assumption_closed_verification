@@ -1,0 +1,154 @@
+{
+  "schema": "externally-specified-contract-fragment-1",
+  "upstream_project": "Pacti (pacti-org/pacti)",
+  "upstream_source": "https://raw.githubusercontent.com/pacti-org/pacti/72dece07032d40d0bb2b65ca7f39096ab37a1f84/examples/aeb_gr1_composition.py",
+  "source_accessed": "2026-11-14",
+  "upstream_license": "BSD-3-Clause",
+  "commit_sha": "72dece07032d40d0bb2b65ca7f39096ab37a1f84",
+  "important_provenance_limit": "Pinned Git commit plus manually transcribed clause excerpts; repository full source bytes were not downloaded in this offline container. Reproduce against the pinned URL when network is available. Full GR(1) engine is NOT run.",
+  "claim_scope": "A deliberately restricted one-step invariant implication fragment: not the full GR(1) composition, liveness, initial-state obligations, or Pacti's certified results.",
+  "variables": {
+    "d": "meters",
+    "u": "m/s",
+    "v_next": "m/s",
+    "URG": "bool",
+    "WRN": "bool",
+    "X_STP": "bool",
+    "X_DCL": "bool",
+    "X_MOV": "bool"
+  },
+  "source_clauses": [
+    {
+      "id": "S_ENV_RANGE",
+      "source_lines": [
+        243,
+        251
+      ],
+      "original": "0 <= d; d <= 30"
+    },
+    {
+      "id": "S_URG_CLASS",
+      "source_lines": [
+        247
+      ],
+      "original": "d <= 10 -> (URG & !WRN)"
+    },
+    {
+      "id": "S_WARN_CLASS",
+      "source_lines": [
+        249
+      ],
+      "original": "(10 < d & d <= 15) -> (WRN & !URG)"
+    },
+    {
+      "id": "S_CLEAR_CLASS",
+      "source_lines": [
+        251
+      ],
+      "original": "d > 15 -> (!URG & !WRN)"
+    },
+    {
+      "id": "S_STOP_MODE",
+      "source_lines": [
+        277
+      ],
+      "original": "(URG & !WRN) -> X(STP)"
+    },
+    {
+      "id": "S_WARN_MODE",
+      "source_lines": [
+        279,
+        282
+      ],
+      "original": "(WRN & !URG & (MOV | DCL)) -> X(DCL); (WRN & !URG & STP) -> X(STP)"
+    },
+    {
+      "id": "S_CLEAR_MODE",
+      "source_lines": [
+        284
+      ],
+      "original": "!(URG | WRN) -> X(MOV)"
+    },
+    {
+      "id": "S_U_RANGE",
+      "source_lines": [
+        289,
+        291
+      ],
+      "original": "0 <= u; u <= 6; u <= d/5"
+    },
+    {
+      "id": "S_STOP_U",
+      "source_lines": [
+        293
+      ],
+      "original": "X(STP) -> u = 0"
+    },
+    {
+      "id": "S_DCL_U",
+      "source_lines": [
+        294
+      ],
+      "original": "X(DCL) -> u <= 3"
+    },
+    {
+      "id": "S_MOV_U",
+      "source_lines": [
+        295
+      ],
+      "original": "X(MOV) -> u >= d/10"
+    },
+    {
+      "id": "V_ASSUMPTIONS",
+      "source_lines": [
+        321,
+        332
+      ],
+      "original": "0 <= u; u <= 6; X(STP) -> u = 0; X(DCL) -> u <= 3; X(MOV) -> u >= 2"
+    },
+    {
+      "id": "V_TRACK",
+      "source_lines": [
+        343,
+        345
+      ],
+      "original": "u - 1/2 <= X(v); X(v) <= u + 1/2"
+    }
+  ],
+  "derived_one_step_targets": [
+    {
+      "id": "urgent_response",
+      "antecedent": "URG & !WRN",
+      "property": "X(v) <= 1/2",
+      "source_reference": "original candidate_checks in aeb_gr1_composition.py"
+    },
+    {
+      "id": "warning_response",
+      "antecedent": "WRN & !URG",
+      "property": "X(v) <= d/5 + 1/2",
+      "source_reference": "original candidate_checks"
+    },
+    {
+      "id": "clear_response",
+      "antecedent": "!URG & !WRN",
+      "property": "X(v) >= d/10 - 1/2",
+      "source_reference": "original candidate_checks"
+    },
+    {
+      "id": "clear_vehicle_assumption",
+      "antecedent": "clear with d >= 20",
+      "property": "u >= 2",
+      "source_reference": "Pacti composition compatibility observation (clear road d>=20)"
+    }
+  ],
+  "deviations_from_upstream": [
+    "Boolean next-state implications are instantiated as named mode guards before linearization, without reproducing full GR(1) liveness and QE.",
+    "Strict d>10/d>15 inequalities are overapproximated by closed numerical intervals; this is valid only for the selected upper/lower bound targets.",
+    "Clear-state compatibility d>=20 is an additional explicitly specified environment restriction, not a consequence of d>15 alone.",
+    "Vehicle-v2 tracking error 0.7 used in mutation study is evaluator-created, not an upstream Pacti model."
+  ],
+  "upstream_browser_url": "https://github.com/pacti-org/pacti/blob/72dece07032d40d0bb2b65ca7f39096ab37a1f84/examples/aeb_gr1_composition.py",
+  "source_version_verified": "2026-11-15, GitHub immutable commit view; excerpt rechecked at specified line numbers",
+  "upstream_full_source_included": false,
+  "one_step_mode_guard_precisely": "URG & !WRN is a branch guard for X(STP); u=0 follows only after X(STP). The source INIT restricts d>=20, so urgent algebraic witnesses concern a later invariant state, not initial-state reachability."
+}

@@ -1,0 +1,4 @@
+# Optional native-Pacti environment for the upstream reproduction.
+# Published Pacti 0.4.0 supports Python >=3.11. The source remains pinned by Git SHA.
+pacti==0.4.0
+z3-solver==4.16.0.0

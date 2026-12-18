@@ -1,0 +1,3 @@
+[submodule "third_party/pacti"]
+	path = third_party/pacti
+	url = https://github.com/pacti-org/pacti.git

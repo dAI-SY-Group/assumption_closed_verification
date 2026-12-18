@@ -1,0 +1,21 @@
+{
+  "upstream_project": "pacti-org/pacti",
+  "commit": "72dece07032d40d0bb2b65ca7f39096ab37a1f84",
+  "commit_date": "2026-11-13",
+  "path": "examples/aeb_gr1_composition.py",
+  "immutable_url": "https://github.com/pacti-org/pacti/blob/72dece07032d40d0bb2b65ca7f39096ab37a1f84/examples/aeb_gr1_composition.py",
+  "raw_url": "https://raw.githubusercontent.com/pacti-org/pacti/72dece07032d40d0bb2b65ca7f39096ab37a1f84/examples/aeb_gr1_composition.py",
+  "license": "BSD-3-Clause (upstream Pacti repository)",
+  "verified_source_lines": {
+    "invariant_environment_d_range": [244,245],
+    "urgent_guard_from_distance": [247],
+    "supervisor_urgent_next_mode": [277],
+    "supervisor_stop_command": [293],
+    "vehicle_assumes_stop_command": [328],
+    "vehicle_tracking_upper": [345]
+  },
+  "important_scope_exclusion": "No full upstream GR(1) composition or liveness model executed; no physical system trace map verified.",
+  "source_file_bytes_bundled": false,
+  "fixed_textual_clause_transcription_bundled": true,
+  "reproduction": "git clone https://github.com/pacti-org/pacti.git; git -C pacti checkout 72dece07032d40d0bb2b65ca7f39096ab37a1f84; inspect specified lines; optional python examples/aeb_gr1_composition.py --no-report with compatible Pacti 0.4+ environment"
+}
